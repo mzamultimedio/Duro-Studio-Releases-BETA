@@ -34,6 +34,11 @@ PROTECTED_SOURCE_TAGS = {
 }
 
 PLATFORMS: dict[str, dict[str, Any]] = {
+    "beta-windows-installer": {
+        "title": lambda v: f"{v} (Windows Installer)",
+        "default_body": "Actualización automática de la versión Beta para Windows (Instalador Standalone).",
+        "make_latest": "false",
+    },
     "beta-windows": {
         "title": lambda v: f"{v}",
         "default_body": "Actualización automática de la versión Beta para Windows.",
@@ -72,7 +77,7 @@ PLATFORMS: dict[str, dict[str, Any]] = {
 }
 
 TAG_RE = re.compile(
-    r"^(beta-windows-x86|beta-windows-xp|beta-windows|beta-linux|beta-macos-intel|beta-macos|beta-pi)-v(.+)$"
+    r"^(beta-windows-installer|beta-windows-x86|beta-windows-xp|beta-windows|beta-linux|beta-macos-intel|beta-macos|beta-pi)-v(.+)$"
 )
 
 RFC3339_RE = re.compile(
@@ -300,7 +305,7 @@ def sanitize_and_repair_workdir(
             print("  ✅ latest-legacy.json validado para beta-windows-xp")
         return
 
-    # Resto de plataformas Tauri: beta-windows, beta-windows-x86, beta-linux, beta-pi
+    # Resto de plataformas Tauri: beta-windows-installer, beta-windows, beta-windows-x86, beta-linux, beta-pi
     latest_path = work_dir / "latest.json"
     if not latest_path.exists():
         raise RuntimeError(f"Falta latest.json en {canonical_tag} v{version}")
